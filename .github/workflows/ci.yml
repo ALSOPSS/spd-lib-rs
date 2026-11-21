@@ -1,0 +1,50 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --all --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test --release
+      - run: cargo doc --no-deps
+        env:
+          RUSTDOCFLAGS: -D warnings
+      - name: Publish dry run
+        run: cargo publish --dry-run --allow-dirty
+
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: rustsec/audit-check@v2
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+  cross-check-typescript:
+    # Files written by this crate must open in the TypeScript implementation.
+    # Uses the published npm package: the plain passphrase files on any 2.x, the
+    # full set (index tail, composite signatures, recipients, Shamir) from 2.1.0.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: cargo run --release --example write_fixtures -- /tmp/fixtures
+      - run: npm init -y >/dev/null && npm i --no-audit --no-fund spd-lib tsx
+      - run: SPD_LIB_IMPORT=spd-lib npx tsx scripts/cross-check.mts /tmp/fixtures auto

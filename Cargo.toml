@@ -1,0 +1,42 @@
+[package]
+name = "spd-lib"
+version = "0.1.0"
+edition = "2024"
+description = "SPD (Secure Packaged Data): post-quantum-hardened encrypted data format, wire-compatible with the spd-lib npm package"
+license = "ISC"
+repository = "https://github.com/ALSOPSS/spd-lib-rs"
+keywords = ["encryption", "post-quantum", "argon2", "xchacha20", "ml-kem"]
+categories = ["cryptography"]
+
+[lib]
+name = "spd_lib"
+
+[dependencies]
+argon2 = "0.6"
+base64 = "0.23"
+blake2 = "0.11"
+chacha20poly1305 = "0.11"
+ed25519-dalek = "3"
+flate2 = "1"
+getrandom = "0.4"
+hex = "0.4"
+hmac = "0.13"
+ml-dsa = "0.1"
+ml-kem = "0.3"
+rpassword = "7"
+scrypt = "0.12"
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.11"
+sha3 = "0.12"
+subtle = "2"
+unicode-normalization = "0.1"
+x-wing = "0.1"
+x25519-dalek = { version = "3", default-features = false, features = ["static_secrets", "zeroize"] }
+zeroize = "1"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+hex = "0.4"
+tempfile = "3"
