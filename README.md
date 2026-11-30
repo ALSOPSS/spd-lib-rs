@@ -6,6 +6,12 @@ npm package. Files, envelopes, signatures and shares are wire-compatible in both
 directions: the golden fixtures under `tests/fixtures/v29` were written by the
 TypeScript library, and `examples/write_fixtures.rs` produces files that it opens.
 
+```sh
+cargo add spd-lib
+```
+
+[crates.io](https://crates.io/crates/spd-lib) · [API docs on docs.rs](https://docs.rs/spd-lib) · [alsopss.com/products#spd-lib](https://alsopss.com/products#spd-lib)
+
 ```rust
 use spd_lib::{Spd, Secret, Value};
 
