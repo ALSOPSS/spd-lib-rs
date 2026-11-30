@@ -5,6 +5,7 @@ edition = "2024"
 description = "SPD (Secure Packaged Data): post-quantum-hardened encrypted data format, wire-compatible with the spd-lib npm package"
 license = "ISC"
 repository = "https://github.com/ALSOPSS/spd-lib-rs"
+homepage = "https://alsopss.com/products#spd-lib"
 keywords = ["encryption", "post-quantum", "argon2", "xchacha20", "ml-kem"]
 categories = ["cryptography"]
 
